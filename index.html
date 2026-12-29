@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1d1f">
+<title>Evim</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4h24v24H4z' fill='%231b1d1f'/%3E%3Cpath d='M9 9h6v7H9zM17 9h6v14h-6zM9 18h6v5H9z' fill='%23e9e6e0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="kap"><canvas id="sahne" tabindex="0" aria-label="Evin üç boyutlu içi. Sürükleyerek bakılır, istenen yere tıklayarak yürünür, lambalara ve kapaklara tıklanınca açılır."></canvas>
+  <div id="ipucu" hidden></div>
+  <p id="yardim">Bakmak için sürükleyin. Gitmek için istediğiniz yere tıklayın ya da W, A, S, D tuşlarını kullanın.</p>
+  <div id="yon" role="group" aria-label="Yürüme ve göz yüksekliği">
+    <button type="button" data-tus="KeyQ" aria-label="Göz yüksekliğini alçalt" title="Alçal (Q)"><svg viewBox="0 0 24 24"><path d="M5 19h14M12 4v10M8 10.5l4 4 4-4"/></svg></button><button type="button" data-tus="KeyW" aria-label="İleri yürü" title="İleri (W)"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" data-tus="KeyE" aria-label="Göz yüksekliğini yükselt" title="Yüksel (E)"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 20V10M8 13.5l4-4 4 4"/></svg></button>
+    <button type="button" data-tus="KeyA" aria-label="Sola yürü" title="Sola (A)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-tus="KeyS" aria-label="Geri yürü" title="Geri (S)"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" data-tus="KeyD" aria-label="Sağa yürü" title="Sağa (D)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <nav id="alt" aria-label="Odalar"><div id="odalar"></div><button id="mod" type="button">Kuşbakışı</button></nav>
+  <button id="panelac" type="button" aria-expanded="false" aria-controls="panel">Işıklar <b>0</b></button>
+</main>
+<aside id="panel" aria-label="Ev kontrolü">
+  <svg id="plan" viewBox="0 0 244 266" role="img" aria-label="Kat planı: bir noktaya tıklayınca oraya gidilir, lambaya tıklayınca açılıp kapanır"></svg>
+  <fieldset class="vakit"><legend>Dışarısı</legend>
+    <label><input type="radio" name="vakit" value="gunduz"><span>Gündüz</span></label><label><input type="radio" name="vakit" value="aksam"><span>Akşamüstü</span></label><label><input type="radio" name="vakit" value="gece" checked><span>Gece</span></label></fieldset>
+  <div class="baslik"><h2>Işıklar</h2><button id="hepac" type="button">Hepsini aç</button><button id="hepkapa" type="button">Hepsini kapat</button></div>
+  <div id="liste"></div>
+  <div class="baslik"><h2>Perdeler ve kapılar</h2></div>
+  <div class="satir"><button class="ac" type="button" role="switch" data-perde="perdeS"><span class="ad">Salon perdesi açık</span><i></i></button></div>
+  <div class="satir"><button class="ac" type="button" role="switch" data-perde="perdeY"><span class="ad">Yatak odası perdesi açık</span><i></i></button></div>
+  <div class="satir"><button class="ac" type="button" role="switch" data-kapi="kapi-yatak"><span class="ad">Yatak odası kapısı açık</span><i></i></button></div>
+  <div class="satir"><button class="ac" type="button" role="switch" data-kapi="kapi-banyo"><span class="ad">Banyo kapısı açık</span><i></i></button></div>
+</aside>
+<div id="yukle"><p>Ev açılıyor</p><div><i></i></div></div>
+<noscript>Bu sayfa için JavaScript gerekir.</noscript>
+<script src="js/three.min.js"></script>
+<script src="js/yapi.js"></script>
+<script src="js/model.js"></script>
+<script src="veri/dokular.js"></script>
+<script src="veri/isik.js"></script>
+<script src="js/cizim.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
